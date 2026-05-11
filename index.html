@@ -6,313 +6,398 @@
 <title>Naveen Kumar S — Frontend Developer</title>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Syne:wght@400;600;700;800&display=swap" rel="stylesheet"/>
 <style>
-*{margin:0;padding:0;box-sizing:border-box}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
 :root{
---bg:#050505;--bg2:#0A0A0A;--bg3:#111;--bg4:#161616;
---green:#00ff88;--green2:#00cc6a;--green3:#00ff8830;
---text:#ffffff;--muted:#b3b3b3;--card:#ffffff08;--card-border:#ffffff12;
---font-head:'Syne',sans-serif;--font-body:'Space Grotesk',sans-serif;
+  --bg:#050505;--bg2:#0a0a0a;--bg3:#111;
+  --green:#00ff88;--green2:#00cc6a;
+  --text:#fff;--muted:#b3b3b3;
+  --card:#ffffff08;--cb:#ffffff12;
+  --fh:'Syne',sans-serif;--fb:'Space Grotesk',sans-serif;
 }
 html{scroll-behavior:smooth;scrollbar-width:thin;scrollbar-color:var(--green) #111}
-body{background:var(--bg);color:var(--text);font-family:var(--font-body);overflow-x:hidden}
+body{background:var(--bg);color:var(--text);font-family:var(--fb);overflow-x:hidden;cursor:none}
 ::-webkit-scrollbar{width:4px}
-::-webkit-scrollbar-track{background:#111}
 ::-webkit-scrollbar-thumb{background:var(--green);border-radius:2px}
 
-/* Scroll progress */
-#progress{position:fixed;top:0;left:0;height:2px;background:var(--green);z-index:9999;transition:width 0.1s linear;box-shadow:0 0 8px var(--green)}
+/* CURSOR */
+#cur{position:fixed;width:10px;height:10px;background:var(--green);border-radius:50%;pointer-events:none;z-index:99999;transform:translate(-50%,-50%);transition:transform .15s,width .2s,height .2s}
+#cur-r{position:fixed;width:32px;height:32px;border:1.5px solid #00ff8870;border-radius:50%;pointer-events:none;z-index:99998;transform:translate(-50%,-50%);transition:width .25s,height .25s,opacity .25s}
+body.ch #cur{transform:translate(-50%,-50%) scale(2);background:#fff}
+body.ch #cur-r{width:48px;height:48px}
 
-/* Cursor glow */
-#cursor-glow{position:fixed;width:300px;height:300px;border-radius:50%;background:radial-gradient(circle,#00ff8808 0%,transparent 70%);pointer-events:none;z-index:0;transform:translate(-50%,-50%);transition:opacity 0.3s}
+/* PROGRESS */
+#prog{position:fixed;top:0;left:0;height:2px;background:var(--green);z-index:9999;width:0;box-shadow:0 0 6px var(--green)}
 
-/* NAVBAR */
-nav{position:fixed;top:0;width:100%;z-index:1000;transition:all 0.3s}
-nav.scrolled{background:rgba(5,5,5,0.92);backdrop-filter:blur(20px);border-bottom:1px solid var(--card-border)}
-.nav-inner{max-width:1200px;margin:0 auto;padding:1.2rem 2rem;display:flex;align-items:center;justify-content:space-between}
-.nav-logo{font-family:var(--font-head);font-size:1.25rem;font-weight:700;color:var(--text);text-decoration:none;letter-spacing:-0.02em}
-.nav-logo span{color:var(--green)}
-.nav-links{display:flex;align-items:center;gap:2rem}
-.nav-links a{color:var(--muted);text-decoration:none;font-size:0.9rem;font-weight:500;position:relative;transition:color 0.2s;letter-spacing:0.02em}
-.nav-links a::after{content:'';position:absolute;bottom:-4px;left:0;width:0;height:1px;background:var(--green);transition:width 0.25s}
-.nav-links a:hover,.nav-links a.active{color:var(--text)}
-.nav-links a:hover::after,.nav-links a.active::after{width:100%}
-.nav-icons{display:flex;gap:1rem;align-items:center}
-.nav-icons a{color:var(--muted);transition:color 0.2s;display:flex}
-.nav-icons a:hover{color:var(--green)}
-.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:4px}
-.hamburger span{width:22px;height:2px;background:var(--text);transition:all 0.3s;display:block}
-.hamburger.open span:nth-child(1){transform:rotate(45deg) translate(5px,5px)}
-.hamburger.open span:nth-child(2){opacity:0}
-.hamburger.open span:nth-child(3){transform:rotate(-45deg) translate(5px,-5px)}
-.mobile-menu{position:fixed;top:0;right:-100%;width:280px;height:100vh;background:rgba(10,10,10,0.98);backdrop-filter:blur(30px);border-left:1px solid var(--card-border);z-index:999;transition:right 0.35s cubic-bezier(.16,1,.3,1);padding:5rem 2rem 2rem;display:flex;flex-direction:column;gap:1.5rem}
-.mobile-menu.open{right:0}
-.mobile-menu a{color:var(--muted);text-decoration:none;font-size:1.1rem;font-weight:500;padding:0.5rem 0;border-bottom:1px solid var(--card-border);transition:color 0.2s}
-.mobile-menu a:hover{color:var(--green)}
+/* NAV */
+nav{position:fixed;top:0;width:100%;z-index:1000;transition:background .3s,border .3s}
+nav.sc{background:rgba(5,5,5,.93);backdrop-filter:blur(20px);border-bottom:1px solid var(--cb)}
+.ni{max-width:1200px;margin:0 auto;padding:1.2rem 2rem;display:flex;align-items:center;justify-content:space-between}
+.logo{font-family:var(--fh);font-size:1.2rem;font-weight:700;color:var(--text);text-decoration:none}
+.logo span{color:var(--green)}
+.nl{display:flex;align-items:center;gap:2rem}
+.nl a{color:var(--muted);text-decoration:none;font-size:.875rem;font-weight:500;position:relative;transition:color .2s;cursor:none}
+.nl a::after{content:'';position:absolute;bottom:-3px;left:0;width:0;height:1px;background:var(--green);transition:width .25s}
+.nl a:hover,.nl a.active{color:var(--text)}
+.nl a:hover::after,.nl a.active::after{width:100%}
+.nicons{display:flex;gap:.75rem;align-items:center}
+.nicons a{color:var(--muted);transition:color .2s;display:flex;cursor:none}
+.nicons a:hover{color:var(--green)}
+.hbg{display:none;flex-direction:column;gap:5px;cursor:none;background:none;border:none;padding:4px}
+.hbg span{width:22px;height:2px;background:var(--text);transition:all .3s;display:block}
+.hbg.o span:nth-child(1){transform:rotate(45deg) translate(5px,5px)}
+.hbg.o span:nth-child(2){opacity:0}
+.hbg.o span:nth-child(3){transform:rotate(-45deg) translate(5px,-5px)}
+.mob{position:fixed;top:0;right:-100%;width:270px;height:100vh;background:#0a0a0af7;backdrop-filter:blur(30px);border-left:1px solid var(--cb);z-index:999;transition:right .35s cubic-bezier(.16,1,.3,1);padding:5rem 2rem 2rem;display:flex;flex-direction:column;gap:1.25rem}
+.mob.o{right:0}
+.mob a{color:var(--muted);text-decoration:none;font-size:1rem;font-weight:500;padding:.4rem 0;border-bottom:1px solid var(--cb);transition:color .2s;cursor:none}
+.mob a:hover{color:var(--green)}
 
-/* SECTIONS */
+/* LAYOUT */
+.c{max-width:1200px;margin:0 auto;padding:0 2rem}
 section{position:relative;z-index:1}
-.container{max-width:1200px;margin:0 auto;padding:0 2rem}
 
 /* HERO */
-#hero{min-height:100vh;display:flex;align-items:center;padding-top:80px;overflow:hidden}
+#hero{
+  min-height:100vh;
+  display:flex;
+  align-items:center;
+  padding-top:80px; /* just navbar offset */
+}
 .hero-bg{position:absolute;inset:0;overflow:hidden;z-index:0}
-.hero-orb{position:absolute;border-radius:50%;filter:blur(80px);opacity:0.12}
-.hero-orb-1{width:600px;height:600px;background:var(--green);top:-200px;right:-100px}
-.hero-orb-2{width:400px;height:400px;background:var(--green2);bottom:-100px;left:-100px}
-.hero-inner{max-width:1200px;margin:0 auto;padding:0 2rem;display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center;position:relative;z-index:1;width:100%}
-.hero-greeting{font-size:1.2rem;color:var(--green);font-weight:500;letter-spacing:0.1em;margin-bottom:0.75rem;opacity:0;animation:fadeUp 0.6s 0.2s forwards}
-.hero-name{font-family:var(--font-head);font-size:clamp(2.5rem,5vw,4rem);font-weight:800;line-height:1.1;margin-bottom:0.5rem;opacity:0;animation:fadeUp 0.6s 0.4s forwards;letter-spacing:-0.03em}
-.hero-name span{color:var(--green)}
-.hero-title{font-size:1.4rem;color:var(--muted);font-weight:400;margin-bottom:1.25rem;opacity:0;animation:fadeUp 0.6s 0.6s forwards}
-.hero-title b{color:var(--green);font-weight:600}
-.hero-desc{color:var(--muted);line-height:1.75;font-size:0.975rem;max-width:480px;margin-bottom:2rem;opacity:0;animation:fadeUp 0.6s 0.8s forwards}
-.hero-btns{display:flex;gap:1rem;flex-wrap:wrap;opacity:0;animation:fadeUp 0.6s 1s forwards}
-.btn{padding:0.8rem 1.75rem;border-radius:50px;font-family:var(--font-body);font-size:0.9rem;font-weight:600;cursor:pointer;transition:all 0.25s;text-decoration:none;display:inline-flex;align-items:center;gap:0.5rem;letter-spacing:0.02em}
-.btn-primary{background:var(--green);color:#000;border:none}
-.btn-primary:hover{background:#fff;transform:translateY(-2px);box-shadow:0 8px 30px #00ff8840}
-.btn-outline{background:transparent;color:var(--text);border:1px solid var(--card-border)}
-.btn-outline:hover{border-color:var(--green);color:var(--green);transform:translateY(-2px)}
+.orb{position:absolute;border-radius:50%;opacity:.08}
+.o1{width:600px;height:600px;background:var(--green);top:-200px;right:-100px;filter:blur(100px)}
+.o2{width:400px;height:400px;background:var(--green2);bottom:-100px;left:-100px;filter:blur(80px)}
+.grid-bg{position:absolute;inset:0;background-image:radial-gradient(circle,#fff03 1px,transparent 1px);background-size:40px 40px}
 
-/* Profile Image */
-.profile-wrap{display:flex;justify-content:center;align-items:center;opacity:0;animation:fadeIn 0.8s 0.5s forwards}
-.profile-ring-outer{width:320px;height:320px;border-radius:50%;padding:3px;background:conic-gradient(var(--green),var(--green2),transparent,var(--green));animation:spin 8s linear infinite;flex-shrink:0}
-.profile-ring-mid{width:100%;height:100%;border-radius:50%;padding:3px;background:var(--bg);display:flex;align-items:center;justify-content:center}
-.profile-ring-inner{width:calc(100% - 12px);height:calc(100% - 12px);border-radius:50%;background:var(--bg3);overflow:hidden;border:2px solid #00ff8820;box-shadow:0 0 40px #00ff8820,inset 0 0 40px #00000060;animation:float 4s ease-in-out infinite;display:flex;align-items:center;justify-content:center}
-.profile-ring-inner img{width:100%;height:100%;object-fit:cover}
-.profile-placeholder{width:100%;height:100%;background:linear-gradient(135deg,#111 0%,#1a1a1a 100%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0.75rem}
-.profile-placeholder svg{color:var(--green);opacity:0.6}
-.profile-placeholder p{color:var(--muted);font-size:0.75rem;text-align:center;padding:0 1rem}
-.profile-dots{position:absolute;width:360px;height:360px}
-@keyframes spin{to{transform:rotate(360deg)}}
-@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
-@keyframes fadeUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
-@keyframes fadeIn{from{opacity:0}to{opacity:1}}
-@keyframes scaleIn{from{opacity:0;transform:scale(0.9)}to{opacity:1;transform:scale(1)}}
-@keyframes slideLeft{from{opacity:0;transform:translateX(30px)}to{opacity:1;transform:translateX(0)}}
+.hero-in{
+  max-width:1200px;margin:0 auto;padding:0 2rem;
+  display:grid;grid-template-columns:1fr auto;
+  gap:4rem;align-items:center;
+  position:relative;z-index:1;width:100%;
+}
 
-/* SECTION HEADINGS */
-.section-header{text-align:center;margin-bottom:4rem}
-.section-tag{font-size:0.8rem;color:var(--green);letter-spacing:0.15em;font-weight:600;text-transform:uppercase;margin-bottom:0.75rem}
-.section-title{font-family:var(--font-head);font-size:clamp(2rem,4vw,2.75rem);font-weight:700;letter-spacing:-0.03em}
-.section-title span{color:var(--green)}
-.section-line{width:60px;height:3px;background:linear-gradient(90deg,var(--green),transparent);margin:1rem auto 0}
+/* LEFT */
+.hero-left{}
+.hi-greet{font-size:1rem;color:var(--green);font-weight:600;letter-spacing:.1em;margin-bottom:.6rem;opacity:0;animation:fu .6s .2s forwards}
+.hi-name{font-family:var(--fh);font-size:clamp(2.4rem,4.5vw,3.8rem);font-weight:800;line-height:1.1;margin-bottom:.4rem;opacity:0;animation:fu .6s .4s forwards;letter-spacing:-.03em}
+.hi-name span{color:var(--green)}
+.hi-title{font-size:1.2rem;color:var(--muted);margin-bottom:1rem;opacity:0;animation:fu .6s .6s forwards}
+.hi-title b{color:var(--green);font-weight:600}
+.hi-desc{color:var(--muted);line-height:1.75;font-size:.95rem;max-width:480px;margin-bottom:1.75rem;opacity:0;animation:fu .6s .8s forwards}
+.hi-btns{display:flex;gap:.875rem;flex-wrap:wrap;opacity:0;animation:fu .6s 1s forwards}
+
+.btn{padding:.75rem 1.6rem;border-radius:50px;font-family:var(--fb);font-size:.875rem;font-weight:600;cursor:none;transition:all .25s;text-decoration:none;display:inline-flex;align-items:center;gap:.45rem}
+.btn-p{background:var(--green);color:#000;border:none}
+.btn-p:hover{background:#fff;transform:translateY(-2px);box-shadow:0 6px 24px #00ff8840}
+.btn-o{background:transparent;color:var(--text);border:1px solid var(--cb)}
+.btn-o:hover{border-color:var(--green);color:var(--green);transform:translateY(-2px)}
+
+/* ─────────────────────────────────────────────
+   PROFILE  — NO ROTATION, NO EXTRA SPACE
+   Simple glowing border + subtle float only
+───────────────────────────────────────────── */
+.profile-col{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  /* No extra padding, no margin. Width is just the image size. */
+}
+
+.profile-wrap{
+  position:relative;
+  width:300px;
+  height:300px;
+  flex-shrink:0;
+  opacity:0;
+  animation:fi .8s .5s forwards;
+}
+
+/* Glowing neon border — NOT rotating */
+.profile-wrap::before{
+  content:'';
+  position:absolute;
+  inset:-3px;
+  border-radius:50%;
+  background:conic-gradient(
+    var(--green) 0%,
+    var(--green2) 25%,
+    transparent 50%,
+    var(--green2) 75%,
+    var(--green) 100%
+  );
+  z-index:0;
+}
+
+/* White gap ring */
+.profile-wrap::after{
+  content:'';
+  position:absolute;
+  inset:-1px;
+  border-radius:50%;
+  background:var(--bg);
+  z-index:1;
+}
+
+/* The actual circle that holds the image */
+.profile-img{
+  position:absolute;
+  inset:6px; /* 6px = border width */
+  border-radius:50%;
+  overflow:hidden;     /* clips image perfectly */
+  z-index:2;
+  background:var(--bg3);
+  /* Subtle float only — no rotation */
+  animation:float 5s ease-in-out infinite;
+}
+
+/* Image fills circle with zero gap */
+.profile-img img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  object-position:center top;
+  display:block;
+  border-radius:50%;
+}
+
+/* Placeholder when no image */
+.ph{
+  width:100%;height:100%;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.6rem;
+  background:linear-gradient(160deg,#131f16,#0d150f);
+}
+.ph svg{color:var(--green);opacity:.5}
+.ph p{color:var(--muted);font-size:.7rem;text-align:center;line-height:1.5}
+
+/* Accent dots */
+.dot{position:absolute;border-radius:50%;background:var(--green);z-index:3}
+.d1{width:14px;height:14px;top:-6px;right:20px;opacity:.8;animation:float 3s .2s ease-in-out infinite}
+.d2{width:9px;height:9px;bottom:14px;left:-10px;opacity:.6;background:var(--green2);animation:float 3.5s 1s ease-in-out infinite}
+.d3{width:6px;height:6px;top:40%;right:-14px;opacity:.45;animation:float 4s .5s ease-in-out infinite}
+
+@keyframes fu{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fi{from{opacity:0}to{opacity:1}}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+
+/* SECTION */
+.sh{text-align:center;margin-bottom:3.5rem}
+.st{font-size:.75rem;color:var(--green);letter-spacing:.15em;font-weight:600;text-transform:uppercase;margin-bottom:.6rem}
+.sh h2{font-family:var(--fh);font-size:clamp(1.9rem,4vw,2.6rem);font-weight:700;letter-spacing:-.03em}
+.sh h2 span{color:var(--green)}
+.sl{width:50px;height:3px;background:linear-gradient(90deg,var(--green),transparent);margin:.85rem auto 0}
 
 /* ABOUT */
-#about{padding:7rem 0}
-.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:start}
-.about-text p{color:var(--muted);line-height:1.8;margin-bottom:1.25rem;font-size:0.975rem}
-.about-text p strong{color:var(--text)}
-.about-stats{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-top:2rem}
-.stat-card{background:var(--card);border:1px solid var(--card-border);border-radius:16px;padding:1.25rem;text-align:center;transition:all 0.25s}
-.stat-card:hover{border-color:var(--green);transform:translateY(-4px);box-shadow:0 8px 30px #00ff8815}
-.stat-num{font-family:var(--font-head);font-size:2rem;font-weight:700;color:var(--green)}
-.stat-label{font-size:0.8rem;color:var(--muted);margin-top:0.25rem}
-.about-img-wrap{position:relative}
-.about-card{background:var(--card);border:1px solid var(--card-border);border-radius:24px;padding:2rem;position:relative;overflow:hidden}
-.about-card::before{content:'';position:absolute;top:0;right:0;width:200px;height:200px;background:radial-gradient(circle,#00ff8810 0%,transparent 70%);border-radius:50%}
-.about-card h3{font-family:var(--font-head);font-size:1.3rem;font-weight:700;margin-bottom:0.75rem}
-.about-card p{color:var(--muted);font-size:0.9rem;line-height:1.7}
-.badge-wrap{display:flex;flex-wrap:wrap;gap:0.5rem;margin-top:1.5rem}
-.badge{padding:0.35rem 0.85rem;border-radius:50px;background:#00ff8815;border:1px solid #00ff8830;color:var(--green);font-size:0.78rem;font-weight:600}
+#about{padding:6rem 0}
+.ag{display:grid;grid-template-columns:1fr 1fr;gap:3.5rem;align-items:start}
+.at p{color:var(--muted);line-height:1.8;margin-bottom:1.1rem;font-size:.95rem}
+.at p strong{color:var(--text)}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:.875rem;margin-top:1.75rem}
+.sc{background:var(--card);border:1px solid var(--cb);border-radius:14px;padding:1.1rem;text-align:center;transition:all .25s}
+.sc:hover{border-color:var(--green);transform:translateY(-3px);box-shadow:0 6px 24px #00ff8812}
+.sn{font-family:var(--fh);font-size:1.9rem;font-weight:700;color:var(--green)}
+.sl2{font-size:.75rem;color:var(--muted);margin-top:.2rem}
+.ac{background:var(--card);border:1px solid var(--cb);border-radius:20px;padding:1.75rem;transition:all .25s}
+.ac:hover{border-color:var(--green);box-shadow:0 6px 24px #00ff8810}
+.ac h3{font-family:var(--fh);font-size:1.15rem;font-weight:700;margin-bottom:.6rem}
+.ac p{color:var(--muted);font-size:.875rem;line-height:1.7}
+.bw{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:1rem}
+.badge{padding:.3rem .75rem;border-radius:50px;background:#00ff8814;border:1px solid #00ff8828;color:var(--green);font-size:.75rem;font-weight:600}
 
 /* SKILLS */
-#skills{padding:7rem 0;background:linear-gradient(180deg,transparent,#0a0a0a30,transparent)}
-.skills-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1.25rem}
-.skill-card{background:var(--card);border:1px solid var(--card-border);border-radius:20px;padding:1.75rem 1rem;text-align:center;transition:all 0.25s;cursor:default;position:relative;overflow:hidden}
-.skill-card::before{content:'';position:absolute;inset:0;background:radial-gradient(circle at 50% 0%,#00ff8812,transparent 70%);opacity:0;transition:opacity 0.3s}
-.skill-card:hover{border-color:var(--green);transform:translateY(-6px);box-shadow:0 12px 40px #00ff8818}
-.skill-card:hover::before{opacity:1}
-.skill-icon{font-size:2.5rem;margin-bottom:0.75rem;display:block}
-.skill-name{font-size:0.9rem;font-weight:600;color:var(--text)}
-.skill-level{font-size:0.75rem;color:var(--muted);margin-top:0.25rem}
-.skill-bar{height:3px;background:#ffffff10;border-radius:2px;margin-top:0.75rem;overflow:hidden}
-.skill-bar-fill{height:100%;background:linear-gradient(90deg,var(--green2),var(--green));border-radius:2px;transition:width 1s ease}
+#skills{padding:6rem 0}
+.skgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:1.1rem}
+.skc{background:var(--card);border:1px solid var(--cb);border-radius:18px;padding:1.6rem 1rem;text-align:center;transition:all .25s;cursor:none;position:relative;overflow:hidden}
+.skc::before{content:'';position:absolute;inset:0;background:radial-gradient(circle at 50% 0%,#00ff8810,transparent 65%);opacity:0;transition:opacity .3s}
+.skc:hover{border-color:var(--green);transform:translateY(-5px);box-shadow:0 10px 30px #00ff8815}
+.skc:hover::before{opacity:1}
+.ski{font-size:2.1rem;margin-bottom:.6rem;display:block}
+.skn{font-size:.875rem;font-weight:600}
+.sklv{font-size:.72rem;color:var(--muted);margin-top:.2rem}
+.skbar{height:3px;background:#fff10;border-radius:2px;margin-top:.65rem;overflow:hidden}
+.skfill{height:100%;background:linear-gradient(90deg,var(--green2),var(--green));border-radius:2px}
 
 /* PROJECTS */
-#projects{padding:7rem 0}
-.projects-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:1.75rem}
-.project-card{background:var(--bg3);border:1px solid var(--card-border);border-radius:24px;overflow:hidden;transition:all 0.3s;position:relative}
-.project-card::after{content:'';position:absolute;inset:0;border-radius:24px;border:1px solid transparent;background:linear-gradient(135deg,#00ff8820,transparent,#00ff8810) border-box;-webkit-mask:linear-gradient(#fff 0 0) padding-box,linear-gradient(#fff 0 0);-webkit-mask-composite:destination-out;mask-composite:exclude;opacity:0;transition:opacity 0.3s}
-.project-card:hover{transform:translateY(-8px);box-shadow:0 20px 60px #00000060,0 0 40px #00ff8812}
-.project-card:hover::after{opacity:1}
-.project-img{width:100%;height:180px;background:linear-gradient(135deg,#111,#1a2a1a);display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
-.project-img-placeholder{display:flex;flex-direction:column;align-items:center;gap:0.5rem;color:var(--muted)}
-.project-img-placeholder span{font-size:2.5rem}
-.project-img-placeholder p{font-size:0.75rem}
-.project-body{padding:1.5rem}
-.project-title{font-family:var(--font-head);font-size:1.15rem;font-weight:700;margin-bottom:0.5rem}
-.project-desc{color:var(--muted);font-size:0.875rem;line-height:1.65;margin-bottom:1.25rem}
-.tech-badges{display:flex;flex-wrap:wrap;gap:0.4rem;margin-bottom:1.25rem}
-.tech-badge{padding:0.25rem 0.65rem;background:#ffffff08;border:1px solid var(--card-border);border-radius:50px;font-size:0.72rem;font-weight:600;color:var(--muted)}
-.project-links{display:flex;gap:0.75rem}
-.project-btn{padding:0.55rem 1.1rem;border-radius:50px;font-size:0.8rem;font-weight:600;text-decoration:none;cursor:pointer;transition:all 0.2s;display:inline-flex;align-items:center;gap:0.4rem}
-.project-btn-primary{background:var(--green);color:#000;border:none}
-.project-btn-primary:hover{background:#fff}
-.project-btn-ghost{background:transparent;border:1px solid var(--card-border);color:var(--muted)}
-.project-btn-ghost:hover{border-color:var(--green);color:var(--green)}
-.project-tag{position:absolute;top:1rem;right:1rem;background:#00ff8820;border:1px solid #00ff8840;color:var(--green);font-size:0.7rem;font-weight:600;padding:0.25rem 0.65rem;border-radius:50px}
+#projects{padding:6rem 0}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:1.5rem}
+.pc{background:var(--bg3);border:1px solid var(--cb);border-radius:22px;overflow:hidden;transition:transform .3s,box-shadow .3s,border-color .3s;position:relative;cursor:none}
+.pc:hover{transform:translateY(-7px);box-shadow:0 18px 50px #00000055,0 0 30px #00ff8812;border-color:#00ff8845}
+.pimg{width:100%;height:170px;display:flex;align-items:center;justify-content:center}
+.pip{display:flex;flex-direction:column;align-items:center;gap:.4rem}
+.pip span{font-size:2.5rem}
+.pip p{font-size:.85rem;font-weight:600}
+.pb{padding:1.35rem}
+.pt{font-family:var(--fh);font-size:1.1rem;font-weight:700;margin-bottom:.4rem}
+.pd{color:var(--muted);font-size:.85rem;line-height:1.6;margin-bottom:1.1rem}
+.tbs{display:flex;flex-wrap:wrap;gap:.35rem;margin-bottom:1.1rem}
+.tb{padding:.22rem .6rem;background:#fff08;border:1px solid var(--cb);border-radius:50px;font-size:.7rem;font-weight:600;color:var(--muted)}
+.plinks{display:flex;gap:.65rem}
+.pbtn{padding:.5rem 1rem;border-radius:50px;font-size:.78rem;font-weight:600;text-decoration:none;cursor:none;transition:all .2s;display:inline-flex;align-items:center;gap:.35rem;border:none;font-family:var(--fb)}
+.pbp{background:var(--green);color:#000}
+.pbp:hover{background:#fff;box-shadow:0 3px 14px #00ff8828;transform:translateY(-1px)}
+.pbg{background:transparent;border:1px solid var(--cb);color:var(--muted)}
+.pbg:hover{border-color:var(--green);color:var(--green);transform:translateY(-1px)}
+.ptag{position:absolute;top:.875rem;right:.875rem;background:#00ff8818;border:1px solid #00ff8835;color:var(--green);font-size:.68rem;font-weight:600;padding:.22rem .6rem;border-radius:50px}
 
 /* EXPERIENCE */
-#experience{padding:7rem 0}
-.timeline{max-width:700px;margin:0 auto;position:relative}
-.timeline::before{content:'';position:absolute;left:20px;top:0;bottom:0;width:1px;background:linear-gradient(180deg,transparent,var(--green),transparent)}
-.timeline-item{padding-left:60px;position:relative;margin-bottom:3rem}
-.timeline-dot{position:absolute;left:12px;top:6px;width:16px;height:16px;border-radius:50%;background:var(--green);box-shadow:0 0 20px var(--green);border:2px solid var(--bg)}
-.timeline-card{background:var(--card);border:1px solid var(--card-border);border-radius:20px;padding:1.75rem;transition:all 0.25s}
-.timeline-card:hover{border-color:var(--green);box-shadow:0 8px 30px #00ff8815}
-.timeline-company{font-size:0.8rem;color:var(--green);font-weight:600;letter-spacing:0.08em;text-transform:uppercase;margin-bottom:0.5rem}
-.timeline-role{font-family:var(--font-head);font-size:1.2rem;font-weight:700;margin-bottom:0.35rem}
-.timeline-period{font-size:0.8rem;color:var(--muted);margin-bottom:1rem}
-.timeline-skills{display:flex;flex-wrap:wrap;gap:0.5rem}
-.timeline-skill{padding:0.3rem 0.7rem;background:#00ff8810;border:1px solid #00ff8825;color:var(--green);font-size:0.75rem;font-weight:600;border-radius:50px}
+#experience{padding:6rem 0}
+.tl{max-width:680px;margin:0 auto;position:relative}
+.tl::before{content:'';position:absolute;left:18px;top:0;bottom:0;width:1px;background:linear-gradient(180deg,transparent,var(--green),transparent)}
+.tli{padding-left:54px;position:relative;margin-bottom:2.5rem}
+.tld{position:absolute;left:10px;top:4px;width:16px;height:16px;border-radius:50%;background:var(--green);box-shadow:0 0 16px var(--green);border:2px solid var(--bg)}
+.tlc{background:var(--card);border:1px solid var(--cb);border-radius:18px;padding:1.6rem;transition:all .25s}
+.tlc:hover{border-color:var(--green);box-shadow:0 6px 24px #00ff8812}
+.tlco{font-size:.75rem;color:var(--green);font-weight:600;letter-spacing:.08em;text-transform:uppercase;margin-bottom:.4rem}
+.tlr{font-family:var(--fh);font-size:1.15rem;font-weight:700;margin-bottom:.3rem}
+.tlp{font-size:.78rem;color:var(--muted);margin-bottom:.875rem}
+.tlsks{display:flex;flex-wrap:wrap;gap:.4rem}
+.tlsk{padding:.25rem .65rem;background:#00ff8810;border:1px solid #00ff8822;color:var(--green);font-size:.72rem;font-weight:600;border-radius:50px}
 
 /* CONTACT */
-#contact{padding:7rem 0}
-.contact-inner{max-width:700px;margin:0 auto;text-align:center}
-.contact-cta{font-size:clamp(1rem,2.5vw,1.15rem);color:var(--muted);margin-bottom:3rem;line-height:1.75}
-.contact-cta span{color:var(--green);font-weight:600}
-.contact-form{background:var(--card);border:1px solid var(--card-border);border-radius:24px;padding:2.5rem;text-align:left}
-.form-group{margin-bottom:1.5rem}
-.form-group label{display:block;font-size:0.85rem;font-weight:600;color:var(--muted);margin-bottom:0.5rem;letter-spacing:0.05em;text-transform:uppercase}
-.form-group input,.form-group textarea{width:100%;background:#ffffff06;border:1px solid var(--card-border);border-radius:12px;padding:0.9rem 1.1rem;color:var(--text);font-family:var(--font-body);font-size:0.9rem;outline:none;transition:all 0.25s}
-.form-group input:focus,.form-group textarea:focus{border-color:var(--green);box-shadow:0 0 0 3px #00ff8815;background:#00ff8805}
-.form-group textarea{resize:vertical;min-height:130px}
-.form-submit{width:100%;padding:1rem;background:var(--green);color:#000;border:none;border-radius:12px;font-family:var(--font-body);font-size:1rem;font-weight:700;cursor:pointer;transition:all 0.25s;letter-spacing:0.02em}
-.form-submit:hover{background:#fff;transform:translateY(-2px);box-shadow:0 8px 30px #00ff8830}
-
-/* SOCIAL */
-.social-row{display:flex;justify-content:center;gap:1rem;margin-top:2.5rem}
-.social-btn{width:46px;height:46px;border-radius:50%;background:var(--card);border:1px solid var(--card-border);display:flex;align-items:center;justify-content:center;transition:all 0.25s;color:var(--muted);text-decoration:none}
-.social-btn:hover{border-color:var(--green);color:var(--green);transform:translateY(-3px);box-shadow:0 6px 20px #00ff8820}
+#contact{padding:6rem 0}
+.ci{max-width:640px;margin:0 auto;text-align:center}
+.cf{background:var(--card);border:1px solid var(--cb);border-radius:22px;padding:2.25rem;text-align:left}
+.fr{display:grid;grid-template-columns:1fr 1fr;gap:1.1rem}
+.fg{margin-bottom:1.1rem}
+.fg input,.fg textarea{
+  width:100%;background:#fff05;border:1px solid var(--cb);border-radius:10px;
+  padding:.8rem 1rem;color:var(--text);font-family:var(--fb);font-size:.875rem;
+  outline:none;transition:border .2s,box-shadow .2s,background .2s;cursor:none;
+}
+.fg input:focus,.fg textarea:focus{border-color:var(--green);box-shadow:0 0 0 3px #00ff8812;background:#00ff8805}
+.fg textarea{resize:vertical;min-height:115px}
+.fsub{width:100%;padding:.9rem;background:var(--green);color:#000;border:none;border-radius:10px;font-family:var(--fb);font-size:.95rem;font-weight:700;cursor:none;transition:all .25s}
+.fsub:hover:not(:disabled){background:#fff;transform:translateY(-2px);box-shadow:0 6px 24px #00ff8828}
+.fsub:disabled{opacity:.6}
+.sb{display:none;align-items:center;justify-content:center;gap:.65rem;background:#00ff8812;border:1px solid #00ff8830;border-radius:10px;padding:.9rem 1.25rem;color:var(--green);font-weight:600;font-size:.9rem;margin-top:.875rem}
+.sb.show{display:flex;animation:fu .4s forwards}
+.socrow{display:flex;justify-content:center;gap:.875rem;margin-top:1.75rem}
+.socsb{width:44px;height:44px;border-radius:50%;background:var(--card);border:1px solid var(--cb);display:flex;align-items:center;justify-content:center;transition:all .25s;color:var(--muted);text-decoration:none;cursor:none}
+.socsb:hover{border-color:var(--green);color:var(--green);transform:translateY(-3px);box-shadow:0 4px 16px #00ff8818}
 
 /* FOOTER */
-footer{padding:2.5rem 2rem;border-top:1px solid var(--card-border);text-align:center}
-.footer-inner{max-width:1200px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;flex-wrap:gap}
-.footer-copy{color:var(--muted);font-size:0.85rem}
-.footer-copy span{color:var(--green)}
-.back-top{width:40px;height:40px;border-radius:50%;background:var(--card);border:1px solid var(--card-border);cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all 0.25s;color:var(--muted)}
-.back-top:hover{border-color:var(--green);color:var(--green);transform:translateY(-3px)}
+footer{padding:2rem 2rem;border-top:1px solid var(--cb)}
+.fi{max-width:1200px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem}
+.fc{color:var(--muted);font-size:.82rem}
+.fc span{color:var(--green)}
+.btt{width:38px;height:38px;border-radius:50%;background:var(--card);border:1px solid var(--cb);cursor:none;display:flex;align-items:center;justify-content:center;transition:all .25s;color:var(--muted)}
+.btt:hover{border-color:var(--green);color:var(--green);transform:translateY(-3px)}
 
-/* REVEAL ANIMATIONS */
-.reveal{opacity:0;transform:translateY(30px);transition:all 0.65s cubic-bezier(.16,1,.3,1)}
-.reveal.visible{opacity:1;transform:translateY(0)}
-.reveal-left{opacity:0;transform:translateX(-30px);transition:all 0.65s cubic-bezier(.16,1,.3,1)}
-.reveal-left.visible{opacity:1;transform:translateX(0)}
-.reveal-right{opacity:0;transform:translateX(30px);transition:all 0.65s cubic-bezier(.16,1,.3,1)}
-.reveal-right.visible{opacity:1;transform:translateX(0)}
-.stagger-1{transition-delay:0.1s}
-.stagger-2{transition-delay:0.2s}
-.stagger-3{transition-delay:0.3s}
-.stagger-4{transition-delay:0.4s}
-.stagger-5{transition-delay:0.5s}
-.stagger-6{transition-delay:0.6s}
-.stagger-7{transition-delay:0.7s}
-.stagger-8{transition-delay:0.8s}
+/* REVEAL */
+.rv{opacity:0;transform:translateY(24px);transition:opacity .6s cubic-bezier(.16,1,.3,1),transform .6s cubic-bezier(.16,1,.3,1)}
+.rv.on{opacity:1;transform:none}
+.rl{opacity:0;transform:translateX(-24px);transition:opacity .65s cubic-bezier(.16,1,.3,1),transform .65s cubic-bezier(.16,1,.3,1)}
+.rl.on{opacity:1;transform:none}
+.rr{opacity:0;transform:translateX(24px);transition:opacity .65s cubic-bezier(.16,1,.3,1),transform .65s cubic-bezier(.16,1,.3,1)}
+.rr.on{opacity:1;transform:none}
+.d1s{transition-delay:.05s}.d2s{transition-delay:.12s}.d3s{transition-delay:.19s}.d4s{transition-delay:.26s}
+.d5s{transition-delay:.33s}.d6s{transition-delay:.40s}.d7s{transition-delay:.47s}.d8s{transition-delay:.54s}
 
-@media(max-width:900px){
-.hero-inner{grid-template-columns:1fr;gap:3rem;text-align:center}
-.hero-btns{justify-content:center}
-.hero-desc{margin:0 auto 2rem}
-.profile-wrap{order:-1}
-.profile-ring-outer{width:240px;height:240px}
-.about-grid{grid-template-columns:1fr}
-.nav-links,.nav-icons{display:none}
-.hamburger{display:flex}
+/* RESPONSIVE */
+@media(max-width:920px){
+  .hero-in{grid-template-columns:1fr;gap:2.5rem;text-align:center}
+  .hi-btns{justify-content:center}
+  .hi-desc{margin:0 auto 1.75rem}
+  .profile-col{order:-1}
+  .profile-wrap{width:220px;height:220px}
+  .ag{grid-template-columns:1fr}
+  .nl,.nicons{display:none}
+  .hbg{display:flex}
 }
 @media(max-width:600px){
-.nav-inner{padding:1rem 1.25rem}
-.skills-grid{grid-template-columns:repeat(2,1fr)}
-.projects-grid{grid-template-columns:1fr}
-.hero-name{font-size:2.2rem}
-.section-title{font-size:1.75rem}
-.contact-form{padding:1.5rem}
-.footer-inner{flex-direction:column;gap:1rem}
+  .ni{padding:1rem 1.25rem}
+  .skgrid{grid-template-columns:repeat(2,1fr)}
+  .pgrid{grid-template-columns:1fr}
+  .hi-name{font-size:2rem}
+  .cf{padding:1.35rem}
+  .fr{grid-template-columns:1fr}
+  .fi{flex-direction:column;text-align:center}
 }
 </style>
 </head>
 <body>
 
-<div id="progress"></div>
-<div id="cursor-glow"></div>
+<div id="cur"></div>
+<div id="cur-r"></div>
+<div id="prog"></div>
 
-<!-- NAVBAR -->
-<nav id="navbar">
-  <div class="nav-inner">
-    <a href="#hero" class="nav-logo">Naveen<span>.</span></a>
-    <div class="nav-links">
+<!-- NAV -->
+<nav id="nav">
+  <div class="ni">
+    <a href="#hero" class="logo">Naveen<span>.</span></a>
+    <div class="nl">
       <a href="#hero" class="active">Home</a>
       <a href="#about">About</a>
       <a href="#skills">Skills</a>
       <a href="#projects">Projects</a>
+      <a href="#experience">Experience</a>
       <a href="#contact">Contact</a>
     </div>
-    <div class="nav-icons">
+    <div class="nicons">
       <a href="https://github.com/Naveenkumar-Siva10" target="_blank" aria-label="GitHub">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2z"/></svg>
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844a9.59 9.59 0 012.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
       </a>
       <a href="https://www.linkedin.com/in/naveen-kumar-4aa6b635b" target="_blank" aria-label="LinkedIn">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
       </a>
-      <a href="#contact" class="btn btn-primary" style="padding:0.55rem 1.2rem;font-size:0.82rem">Hire Me</a>
+      <a href="#contact" class="btn btn-p" style="padding:.5rem 1.1rem;font-size:.8rem">Hire Me</a>
     </div>
-    <button class="hamburger" id="hamburger" aria-label="Toggle menu">
-      <span></span><span></span><span></span>
-    </button>
+    <button class="hbg" id="hbg" aria-label="Menu"><span></span><span></span><span></span></button>
   </div>
 </nav>
 
 <!-- MOBILE MENU -->
-<div class="mobile-menu" id="mobileMenu">
-  <a href="#hero" onclick="closeMobile()">Home</a>
-  <a href="#about" onclick="closeMobile()">About</a>
-  <a href="#skills" onclick="closeMobile()">Skills</a>
-  <a href="#projects" onclick="closeMobile()">Projects</a>
-  <a href="#experience" onclick="closeMobile()">Experience</a>
-  <a href="#contact" onclick="closeMobile()">Contact</a>
-  <div style="display:flex;gap:1rem;margin-top:1rem">
-    <a href="https://github.com/Naveenkumar-Siva10" style="color:var(--green);font-size:0.9rem">GitHub ↗</a>
-    <a href="https://www.linkedin.com/in/naveen-kumar-4aa6b635b" style="color:var(--green);font-size:0.9rem">LinkedIn ↗</a>
-  </div>
+<div class="mob" id="mob">
+  <a href="#hero" onclick="cm()">Home</a>
+  <a href="#about" onclick="cm()">About</a>
+  <a href="#skills" onclick="cm()">Skills</a>
+  <a href="#projects" onclick="cm()">Projects</a>
+  <a href="#experience" onclick="cm()">Experience</a>
+  <a href="#contact" onclick="cm()">Contact</a>
 </div>
 
 <!-- HERO -->
 <section id="hero">
   <div class="hero-bg">
-    <div class="hero-orb hero-orb-1"></div>
-    <div class="hero-orb hero-orb-2"></div>
-    <div style="position:absolute;inset:0;background-image:radial-gradient(circle,#ffffff04 1px,transparent 1px);background-size:40px 40px;opacity:0.5"></div>
+    <div class="orb o1"></div>
+    <div class="orb o2"></div>
+    <div class="grid-bg"></div>
   </div>
-  <div class="hero-inner">
-    <div class="hero-content">
-      <p class="hero-greeting">👋 Hi,</p>
-      <h1 class="hero-name">I'm <span>Naveen Kumar S</span></h1>
-      <p class="hero-title"><b>Frontend Developer</b></p>
-      <p class="hero-desc">Crafting fast, beautiful, and responsive web experiences with <strong>React.js</strong>, <strong>JavaScript</strong>, and modern frontend tools. Passionate about clean code and pixel-perfect UI.</p>
-      <div class="hero-btns">
-        <a href="Naveen_Kumar_Resume.pdf" class="btn btn-primary">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+
+  <div class="hero-in">
+    <!-- LEFT -->
+    <div class="hero-left">
+      <p class="hi-greet">👋 Hi,</p>
+      <h1 class="hi-name">I'm <span>Naveen Kumar S</span></h1>
+      <p class="hi-title"><b>Frontend Developer</b></p>
+      <p class="hi-desc">Crafting fast, beautiful, responsive web experiences with <strong style="color:var(--text)">React.js</strong>, <strong style="color:var(--text)">JavaScript</strong>, and modern frontend tooling. Every pixel matters.</p>
+      <div class="hi-btns">
+        
+       
+        <a href="Naveen_Kumar_Resume.pdf" download="Naveen_Kumar_S_Resume.pdf" class="btn btn-p" id="rBtn">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
           Download Resume
         </a>
-        <a href="#projects" class="btn btn-outline">View Projects →</a>
+        <a href="#projects" class="btn btn-o">View Projects →</a>
       </div>
     </div>
-    <div class="profile-wrap">
-      <div style="position:relative;display:inline-flex">
-        <div class="profile-ring-outer">
-          <div class="profile-ring-mid">
-            <div class="profile-ring-inner" id="profileImg">
-              
-              <div class="profile-placeholder">
-                <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
-                <p><img src="Professional.png" alt="Naveen Kumar S"></p>
-              </div>
-            </div>
-          </div>
+
+    <!-- RIGHT — PROFILE (no rotation, no extra space) -->
+    <div class="profile-col">
+      <div class="profile-wrap">
+        <!-- Accent dots -->
+        <div class="dot d1"></div>
+        <div class="dot d2"></div>
+        <div class="dot d3"></div>
+
+        <!--
+          IMAGE CONTAINER
+          The ::before creates the neon border ring (static, no rotation)
+          The ::after creates the white gap
+          .profile-img clips the image to perfect circle
+        -->
+        <div class="profile-img" id="pImg">
+          <img src="Professional.png" alt="Naveen Kumar S">
         </div>
-        <!-- Floating decoration dots -->
-        <div style="position:absolute;top:-10px;right:-10px;width:20px;height:20px;border-radius:50%;background:var(--green);opacity:0.7;animation:float 3s 0.5s ease-in-out infinite"></div>
-        <div style="position:absolute;bottom:20px;left:-15px;width:12px;height:12px;border-radius:50%;background:var(--green2);opacity:0.6;animation:float 3.5s 1s ease-in-out infinite"></div>
-        <div style="position:absolute;top:40%;right:-25px;width:8px;height:8px;border-radius:50%;background:var(--green);opacity:0.5;animation:float 4s 0.2s ease-in-out infinite"></div>
       </div>
     </div>
   </div>
@@ -320,57 +405,30 @@ footer{padding:2.5rem 2rem;border-top:1px solid var(--card-border);text-align:ce
 
 <!-- ABOUT -->
 <section id="about">
-  <div class="container">
-    <div class="section-header reveal">
-      <p class="section-tag">About Me</p>
-      <h2 class="section-title">The Story <span>Behind the Code</span></h2>
-      <div class="section-line"></div>
-    </div>
-    <div class="about-grid">
-      <div class="about-text reveal-left">
+  <div class="c">
+    <div class="sh rv"><p class="st">About Me</p><h2>The Story <span>Behind the Code</span></h2><div class="sl"></div></div>
+    <div class="ag">
+      <div class="at rl">
         <p>I'm <strong>Naveen Kumar S</strong>, a passionate Frontend Developer based in India. My journey into tech began with curiosity and grew into a full commitment to building modern, performant web applications.</p>
-        <p>After gaining valuable professional experience as a <strong>Process Executive at Cognizant</strong>, I channelled my communication skills and problem-solving mindset into the world of frontend development — a decision that changed everything.</p>
-        <p>I specialize in <strong>React.js</strong>, building responsive UIs that feel fast and look incredible. I care deeply about <strong>UI/UX craftsmanship</strong> — every pixel, every interaction, every user experience moment matters.</p>
-        <p>Currently expanding my skills with <strong>TypeScript, Next.js</strong>, and backend integration patterns to grow into a full-stack developer.</p>
-        <div class="about-stats">
-          <div class="stat-card">
-            <div class="stat-num">10+</div>
-            <div class="stat-label">Projects Built</div>
-          </div>
-          <div class="stat-card">
-            <div class="stat-num">5+</div>
-            <div class="stat-label">Tech Stack</div>
-          </div>
-          <div class="stat-card">
-            <div class="stat-num">2+</div>
-            <div class="stat-label">Years Experience</div>
-          </div>
-          <div class="stat-card">
-            <div class="stat-num">∞</div>
-            <div class="stat-label">Drive to Learn</div>
-          </div>
+        <p>After gaining professional experience as a <strong>Process Executive at Cognizant</strong>, I channelled my communication skills and problem-solving mindset into frontend development.</p>
+        <p>I specialise in <strong>React.js</strong> — building responsive UIs that feel fast and look incredible. Every pixel, every interaction, every user experience moment matters.</p>
+        <div class="stats">
+          <div class="sc"><div class="sn">10+</div><div class="sl2">Projects Built</div></div>
+          <div class="sc"><div class="sn">5+</div><div class="sl2">Tech Stack</div></div>
+          <div class="sc"><div class="sn">2+</div><div class="sl2">Years Exp.</div></div>
+          <div class="sc"><div class="sn">∞</div><div class="sl2">Drive to Learn</div></div>
         </div>
       </div>
-      <div class="reveal-right">
-        <div class="about-card stagger-1">
+      <div class="rr" style="display:flex;flex-direction:column;gap:1.1rem">
+        <div class="ac d1s">
           <h3>🚀 My Journey</h3>
-          <p>From managing customer interactions at a BPO to writing clean, scalable React components — my transition was driven by a single belief: good design and great code can change how people experience the web.</p>
-          <div class="badge-wrap">
-            <span class="badge">Self-Taught</span>
-            <span class="badge">Fast Learner</span>
-            <span class="badge">Problem Solver</span>
-            <span class="badge">Detail Oriented</span>
-          </div>
+          <p>From BPO to React components — driven by one belief: great design and great code change how people experience the web.</p>
+          <div class="bw"><span class="badge">Self-Taught</span><span class="badge">Fast Learner</span><span class="badge">Problem Solver</span></div>
         </div>
-        <div class="about-card stagger-2" style="margin-top:1.25rem">
+        <div class="ac d2s">
           <h3>🎯 What I Build</h3>
-          <p>Fast, accessible, responsive web apps with React.js and modern tooling. I focus on component architecture, performance, and delightful user interactions.</p>
-          <div class="badge-wrap">
-            <span class="badge">React.js</span>
-            <span class="badge">Tailwind CSS</span>
-            <span class="badge">JavaScript</span>
-            <span class="badge">REST APIs</span>
-          </div>
+          <p>Fast, accessible, responsive web apps — focused on component architecture, performance, and delightful interactions.</p>
+          <div class="bw"><span class="badge">React.js</span><span class="badge">Tailwind</span><span class="badge">JavaScript</span><span class="badge">REST APIs</span></div>
         </div>
       </div>
     </div>
@@ -379,176 +437,87 @@ footer{padding:2.5rem 2rem;border-top:1px solid var(--card-border);text-align:ce
 
 <!-- SKILLS -->
 <section id="skills">
-  <div class="container">
-    <div class="section-header reveal">
-      <p class="section-tag">Technical Skills</p>
-      <h2 class="section-title">Tools of My <span>Trade</span></h2>
-      <div class="section-line"></div>
-    </div>
-    <div class="skills-grid" id="skillsGrid">
-      <div class="skill-card reveal stagger-1">
-        <span class="skill-icon">🌐</span>
-        <div class="skill-name">HTML5</div>
-        <div class="skill-level">Expert</div>
-        <div class="skill-bar"><div class="skill-bar-fill" style="width:95%"></div></div>
-      </div>
-      <div class="skill-card reveal stagger-2">
-        <span class="skill-icon">🎨</span>
-        <div class="skill-name">CSS3</div>
-        <div class="skill-level">Advanced</div>
-        <div class="skill-bar"><div class="skill-bar-fill" style="width:90%"></div></div>
-      </div>
-      <div class="skill-card reveal stagger-3">
-        <span class="skill-icon">⚡</span>
-        <div class="skill-name">JavaScript</div>
-        <div class="skill-level">Advanced</div>
-        <div class="skill-bar"><div class="skill-bar-fill" style="width:85%"></div></div>
-      </div>
-      <div class="skill-card reveal stagger-4">
-        <span class="skill-icon">⚛️</span>
-        <div class="skill-name">React.js</div>
-        <div class="skill-level">Advanced</div>
-        <div class="skill-bar"><div class="skill-bar-fill" style="width:85%"></div></div>
-      </div>
-      <div class="skill-card reveal stagger-5">
-        <span class="skill-icon">💨</span>
-        <div class="skill-name">Tailwind CSS</div>
-        <div class="skill-level">Expert</div>
-        <div class="skill-bar"><div class="skill-bar-fill" style="width:92%"></div></div>
-      </div>
-      <div class="skill-card reveal stagger-6">
-        <span class="skill-icon">🌿</span>
-        <div class="skill-name">Git</div>
-        <div class="skill-level">Proficient</div>
-        <div class="skill-bar"><div class="skill-bar-fill" style="width:80%"></div></div>
-      </div>
-      <div class="skill-card reveal stagger-7">
-        <span class="skill-icon">🐙</span>
-        <div class="skill-name">GitHub</div>
-        <div class="skill-level">Proficient</div>
-        <div class="skill-bar"><div class="skill-bar-fill" style="width:80%"></div></div>
-      </div>
-      <div class="skill-card reveal stagger-8">
-        <span class="skill-icon">🔗</span>
-        <div class="skill-name">REST APIs</div>
-        <div class="skill-level">Proficient</div>
-        <div class="skill-bar"><div class="skill-bar-fill" style="width:75%"></div></div>
-      </div>
+  <div class="c">
+    <div class="sh rv"><p class="st">Technical Skills</p><h2>Tools of My <span>Trade</span></h2><div class="sl"></div></div>
+    <div class="skgrid">
+      <div class="skc rv d1s"><span class="ski">🌐</span><div class="skn">HTML5</div><div class="sklv">Expert</div><div class="skbar"><div class="skfill" style="width:95%"></div></div></div>
+      <div class="skc rv d2s"><span class="ski">🎨</span><div class="skn">CSS3</div><div class="sklv">Advanced</div><div class="skbar"><div class="skfill" style="width:90%"></div></div></div>
+      <div class="skc rv d3s"><span class="ski">⚡</span><div class="skn">JavaScript</div><div class="sklv">Advanced</div><div class="skbar"><div class="skfill" style="width:85%"></div></div></div>
+      <div class="skc rv d4s"><span class="ski">⚛️</span><div class="skn">React.js</div><div class="sklv">Advanced</div><div class="skbar"><div class="skfill" style="width:85%"></div></div></div>
+      <div class="skc rv d5s"><span class="ski">💨</span><div class="skn">Tailwind CSS</div><div class="sklv">Expert</div><div class="skbar"><div class="skfill" style="width:92%"></div></div></div>
+      <div class="skc rv d6s"><span class="ski">🌿</span><div class="skn">Git</div><div class="sklv">Proficient</div><div class="skbar"><div class="skfill" style="width:80%"></div></div></div>
+      <div class="skc rv d7s"><span class="ski">🐙</span><div class="skn">GitHub</div><div class="sklv">Proficient</div><div class="skbar"><div class="skfill" style="width:80%"></div></div></div>
+      <div class="skc rv d8s"><span class="ski">🔗</span><div class="skn">REST APIs</div><div class="sklv">Proficient</div><div class="skbar"><div class="skfill" style="width:75%"></div></div></div>
     </div>
   </div>
 </section>
 
 <!-- PROJECTS -->
 <section id="projects">
-  <div class="container">
-    <div class="section-header reveal">
-      <p class="section-tag">Portfolio</p>
-      <h2 class="section-title">Featured <span>Projects</span></h2>
-      <div class="section-line"></div>
-    </div>
-    <div class="projects-grid">
+  <div class="c">
+    <div class="sh rv"><p class="st">Portfolio</p><h2>Featured <span>Projects</span></h2><div class="sl"></div></div>
+    <div class="pgrid">
 
-      <div class="project-card reveal stagger-1">
-        <div class="project-img" style="background:linear-gradient(135deg,#0a1a0f,#0d2a1a)">
-          <div class="project-img-placeholder">
-            <span>💰</span>
-            <p style="color:var(--green);font-size:0.9rem;font-weight:600">SpendSmart</p>
-          </div>
+      <div class="pc rv d1s">
+        <div class="pimg" style="background:linear-gradient(135deg,#0a1a0f,#0d2a1a)">
+          <div class="pip"><span>💰</span><p style="color:var(--green)">SpendSmart</p></div>
         </div>
-        <span class="project-tag">Finance</span>
-        <div class="project-body">
-          <div class="project-title">SpendSmart</div>
-          <p class="project-desc">A smart personal finance tracker with expense categorization, budget planning, and visual analytics to help you take control of your spending.</p>
-          <div class="tech-badges">
-            <span class="tech-badge">React.js</span>
-            <span class="tech-badge">JavaScript</span>
-            <span class="tech-badge">Chart.js</span>
-            <span class="tech-badge">CSS3</span>
-          </div>
-          <div class="project-links">
-            <a href="https://naveenkumar-siva10.github.io/spendsmart/" class="project-btn project-btn-primary">Live Demo ↗</a>
-            <a href="#" class="project-btn project-btn-ghost">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2z"/></svg>
-              GitHub
-            </a>
+        <span class="ptag">Finance</span>
+        <div class="pb">
+          <div class="pt">SpendSmart</div>
+          <p class="pd">Smart finance tracker with expense categorisation, budget planning, and visual analytics.</p>
+          <div class="tbs"><span class="tb">React.js</span><span class="tb">Chart.js</span><span class="tb">CSS3</span></div>
+          <div class="plinks">
+            <a href="https://your-spendsmart.vercel.app" target="_blank" rel="noopener" class="pbtn pbp">Live Demo ↗</a>
+            <a href="https://naveenkumar-siva10.github.io/spendsmart/" target="_blank" rel="noopener" class="pbtn pbg">GitHub</a>
           </div>
         </div>
       </div>
 
-      <div class="project-card reveal stagger-2">
-        <div class="project-img" style="background:linear-gradient(135deg,#0a120a,#152215)">
-          <div class="project-img-placeholder">
-            <span>🌿</span>
-            <p style="color:#4ade80;font-size:0.9rem;font-weight:600">GreenDen</p>
-          </div>
+      <div class="pc rv d2s">
+        <div class="pimg" style="background:linear-gradient(135deg,#0a120a,#152215)">
+          <div class="pip"><span>🌿</span><p style="color:#4ade80">GreenDen</p></div>
         </div>
-        <span class="project-tag">E-Commerce</span>
-        <div class="project-body">
-          <div class="project-title">GreenDen</div>
-          <p class="project-desc">A premium plant e-commerce UI with smooth product browsing, cart functionality, and a clean aesthetic designed for modern shoppers.</p>
-          <div class="tech-badges">
-            <span class="tech-badge">React.js</span>
-            <span class="tech-badge">Tailwind CSS</span>
-            <span class="tech-badge">Context API</span>
-          </div>
-          <div class="project-links">
-            <a href="https://naveenkumar-siva10.github.io/Greenden/" class="project-btn project-btn-primary">Live Demo ↗</a>
-            <a href="#" class="project-btn project-btn-ghost">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2z"/></svg>
-              GitHub
-            </a>
+        <span class="ptag">E-Commerce</span>
+        <div class="pb">
+          <div class="pt">GreenDen</div>
+          <p class="pd">Premium plant e-commerce UI with cart functionality and a clean aesthetic for modern shoppers.</p>
+          <div class="tbs"><span class="tb">React.js</span><span class="tb">Tailwind</span><span class="tb">Context API</span></div>
+          <div class="plinks">
+            <a href="https://your-greenden.vercel.app" target="_blank" rel="noopener" class="pbtn pbp">Live Demo ↗</a>
+            <a href="https://naveenkumar-siva10.github.io/Greenden/" target="_blank" rel="noopener" class="pbtn pbg">GitHub</a>
           </div>
         </div>
       </div>
 
-      <div class="project-card reveal stagger-3">
-        <div class="project-img" style="background:linear-gradient(135deg,#0a0a1a,#121230)">
-          <div class="project-img-placeholder">
-            <span>✈️</span>
-            <p style="color:#60a5fa;font-size:0.9rem;font-weight:600">TripAdvisor Clone</p>
-          </div>
+      <div class="pc rv d3s">
+        <div class="pimg" style="background:linear-gradient(135deg,#0a0a1a,#121230)">
+          <div class="pip"><span>✈️</span><p style="color:#60a5fa">TripAdvisor Clone</p></div>
         </div>
-        <span class="project-tag">Travel</span>
-        <div class="project-body">
-          <div class="project-title">TripAdvisor Clone</div>
-          <p class="project-desc">Full-featured travel platform clone with destination discovery, reviews, and trip planning features built with React and real API data.</p>
-          <div class="tech-badges">
-            <span class="tech-badge">React.js</span>
-            <span class="tech-badge">REST APIs</span>
-            <span class="tech-badge">CSS Modules</span>
-          </div>
-          <div class="project-links">
-            <a href="#" class="project-btn project-btn-primary">Live Demo ↗</a>
-            <a href="#" class="project-btn project-btn-ghost">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2z"/></svg>
-              GitHub
-            </a>
+        <span class="ptag">Travel</span>
+        <div class="pb">
+          <div class="pt">TripAdvisor Clone</div>
+          <p class="pd">Travel platform clone with destination discovery, reviews, and trip planning features.</p>
+          <div class="tbs"><span class="tb">React.js</span><span class="tb">REST APIs</span><span class="tb">CSS Modules</span></div>
+          <div class="plinks">
+            <a href="https://your-tripadvisor.vercel.app" target="_blank" rel="noopener" class="pbtn pbp">Live Demo ↗</a>
+            <a href="https://github.com/naveenkumars/tripadvisor-clone" target="_blank" rel="noopener" class="pbtn pbg">GitHub</a>
           </div>
         </div>
       </div>
 
-      <div class="project-card reveal stagger-4">
-        <div class="project-img" style="background:linear-gradient(135deg,#1a0a0a,#2a1010)">
-          <div class="project-img-placeholder">
-            <span>🎓</span>
-            <p style="color:#f87171;font-size:0.9rem;font-weight:600">Udemy Clone</p>
-          </div>
+      <div class="pc rv d4s">
+        <div class="pimg" style="background:linear-gradient(135deg,#1a0a0a,#2a1010)">
+          <div class="pip"><span>🎓</span><p style="color:#f87171">Udemy Clone</p></div>
         </div>
-        <span class="project-tag">EdTech</span>
-        <div class="project-body">
-          <div class="project-title">Udemy Clone</div>
-          <p class="project-desc">Feature-rich e-learning platform clone with course listings, filtering, video previews, and a fully responsive design matching the original UX.</p>
-          <div class="tech-badges">
-            <span class="tech-badge">React.js</span>
-            <span class="tech-badge">JavaScript</span>
-            <span class="tech-badge">Tailwind CSS</span>
-          </div>
-          <div class="project-links">
-            <a href="#" class="project-btn project-btn-primary">Live Demo ↗</a>
-            <a href="#" class="project-btn project-btn-ghost">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2z"/></svg>
-              GitHub
-            </a>
+        <span class="ptag">EdTech</span>
+        <div class="pb">
+          <div class="pt">Udemy Clone</div>
+          <p class="pd">E-learning platform clone with course listings, filtering, video previews and full responsive design.</p>
+          <div class="tbs"><span class="tb">React.js</span><span class="tb">JavaScript</span><span class="tb">Tailwind</span></div>
+          <div class="plinks">
+            <a href="https://your-udemy.vercel.app" target="_blank" rel="noopener" class="pbtn pbp">Live Demo ↗</a>
+            <a href="https://github.com/naveenkumars/udemy-clone" target="_blank" rel="noopener" class="pbtn pbg">GitHub</a>
           </div>
         </div>
       </div>
@@ -559,28 +528,18 @@ footer{padding:2.5rem 2rem;border-top:1px solid var(--card-border);text-align:ce
 
 <!-- EXPERIENCE -->
 <section id="experience">
-  <div class="container">
-    <div class="section-header reveal">
-      <p class="section-tag">Experience</p>
-      <h2 class="section-title">Work <span>History</span></h2>
-      <div class="section-line"></div>
-    </div>
-    <div class="timeline">
-      <div class="timeline-item reveal">
-        <div class="timeline-dot"></div>
-        <div class="timeline-card">
-          <div class="timeline-company">Cognizant Technology Solutions</div>
-          <div class="timeline-role">Process Executive — BPO</div>
-          <div class="timeline-period">🗓 Aug 2024 – Present · Full-time</div>
-          <p style="color:var(--muted);font-size:0.875rem;line-height:1.7;margin-bottom:1rem">
-            Working in a dynamic BPO environment handling customer processes with high accuracy and empathy. This role sharpened my communication, adaptability, and professional discipline — traits I bring directly into my development work.
-          </p>
-          <div class="timeline-skills">
-            <span class="timeline-skill">Communication</span>
-            <span class="timeline-skill">Problem Solving</span>
-            <span class="timeline-skill">Teamwork</span>
-            <span class="timeline-skill">Adaptability</span>
-            <span class="timeline-skill">Attention to Detail</span>
+  <div class="c">
+    <div class="sh rv"><p class="st">Experience</p><h2>Work <span>History</span></h2><div class="sl"></div></div>
+    <div class="tl">
+      <div class="tli rv">
+        <div class="tld"></div>
+        <div class="tlc">
+          <div class="tlco">Cognizant Technology Solutions</div>
+          <div class="tlr">Process Executive — BPO</div>
+          <div class="tlp">🗓 Aug 2024 – Present · Full-time</div>
+          <p style="color:var(--muted);font-size:.85rem;line-height:1.7;margin-bottom:.875rem">Handling customer processes with high accuracy and empathy in a fast-paced BPO environment. This role sharpened my communication, adaptability, and professional discipline — traits I carry into every dev project.</p>
+          <div class="tlsks">
+            <span class="tlsk">Communication</span><span class="tlsk">Problem Solving</span><span class="tlsk">Teamwork</span><span class="tlsk">Adaptability</span>
           </div>
         </div>
       </div>
@@ -590,44 +549,31 @@ footer{padding:2.5rem 2rem;border-top:1px solid var(--card-border);text-align:ce
 
 <!-- CONTACT -->
 <section id="contact">
-  <div class="container">
-    <div class="contact-inner">
-      <div class="section-header reveal">
-        <p class="section-tag">Get In Touch</p>
-        <h2 class="section-title">Let's <span>Build Something Amazing</span></h2>
-        <div class="section-line"></div>
+  <div class="c">
+    <div class="ci">
+      <div class="sh rv"><p class="st">Get In Touch</p><h2>Let's <span>Connect</span></h2><div class="sl"></div></div>
+      <div class="cf rv">
+        <div class="fr">
+          <div class="fg"><input type="text" id="fn" placeholder="Name"/></div>
+          <div class="fg"><input type="email" id="fe" placeholder="Email"/></div>
+        </div>
+        <div class="fg"><input type="text" id="fs" placeholder="Subject"/></div>
+        <div class="fg"><textarea id="fm" placeholder="Message"></textarea></div>
+        <button class="fsub" id="sb" onclick="send()">Send Message →</button>
+        <div class="sb" id="ok">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--green)" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+          Message sent! I'll get back to you soon.
+        </div>
       </div>
-      <p class="contact-cta reveal">Have a project in mind? I'd love to hear about it. Let's create something <span>extraordinary</span> together — whether it's a landing page, a full-stack app, or anything in between.</p>
-      <div class="contact-form reveal">
-        <div style="display:grid;grid-template-columns:1fr 1fr;gap:1.25rem">
-          <div class="form-group">
-            <label>Name</label>
-            <input type="text" placeholder="Your full name" />
-          </div>
-          <div class="form-group">
-            <label>Email</label>
-            <input type="email" placeholder="your@email.com" />
-          </div>
-        </div>
-        <div class="form-group">
-          <label>Subject</label>
-          <input type="text" placeholder="What's this about?" />
-        </div>
-        <div class="form-group">
-          <label>Message</label>
-          <textarea placeholder="Tell me about your project, idea, or just say hello..."></textarea>
-        </div>
-        <button class="form-submit" onclick="handleSubmit(this)">Send Message →</button>
-      </div>
-      <div class="social-row reveal">
-        <a href="https://github.com/Naveenkumar-Siva10" target="_blank" class="social-btn" aria-label="GitHub">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2z"/></svg>
+      <div class="socrow rv">
+        <a href="https://github.com/Naveenkumar-Siva10" target="_blank" rel="noopener" class="socsb" aria-label="GitHub">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844a9.59 9.59 0 012.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
         </a>
-        <a href="https://www.linkedin.com/in/naveen-kumar-4aa6b635b" target="_blank" class="social-btn" aria-label="LinkedIn">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+        <a href="https://www.linkedin.com/in/naveen-kumar-4aa6b635b" target="_blank" rel="noopener" class="socsb" aria-label="LinkedIn">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
         </a>
-        <a href="naveensiva23h@gmail.com" class="social-btn" aria-label="Gmail">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+        <a href="naveensiva23h@gmail.com" class="socsb" aria-label="Email">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
         </a>
       </div>
     </div>
@@ -636,59 +582,88 @@ footer{padding:2.5rem 2rem;border-top:1px solid var(--card-border);text-align:ce
 
 <!-- FOOTER -->
 <footer>
-  <div class="footer-inner" style="max-width:1200px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem">
-    <p class="footer-copy">© 2026 <span>Naveen Kumar S</span></p>
-    <div style="display:flex;gap:1rem;align-items:center">
-      <a href="https://github.com/Naveenkumar-Siva10" style="color:var(--muted);font-size:0.85rem;text-decoration:none;transition:color 0.2s" onmouseover="this.style.color='var(--green)'" onmouseout="this.style.color='var(--muted)'">GitHub</a>
-      <a href="https://www.linkedin.com/in/naveen-kumar-4aa6b635b" style="color:var(--muted);font-size:0.85rem;text-decoration:none;transition:color 0.2s" onmouseover="this.style.color='var(--green)'" onmouseout="this.style.color='var(--muted)'">LinkedIn</a>
+  <div class="fi">
+    <p class="fc">© 2026 <span>Naveen Kumar S</span> · Built with React & ☕</p>
+    <div style="display:flex;gap:1.1rem">
+      <a href="https://github.com/Naveenkumar-Siva10" style="color:var(--muted);font-size:.82rem;text-decoration:none;cursor:none;transition:color .2s" onmouseover="this.style.color='var(--green)'" onmouseout="this.style.color='var(--muted)'">GitHub</a>
+      <a href="https://www.linkedin.com/in/naveen-kumar-4aa6b635b" style="color:var(--muted);font-size:.82rem;text-decoration:none;cursor:none;transition:color .2s" onmouseover="this.style.color='var(--green)'" onmouseout="this.style.color='var(--muted)'">LinkedIn</a>
     </div>
-    <button class="back-top" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="Back to top">
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="18 15 12 9 6 15"/></svg>
+    <button class="btt" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="Back to top">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="18 15 12 9 6 15"/></svg>
     </button>
   </div>
 </footer>
 
 <script>
-const hamburger=document.getElementById('hamburger');
-const mobileMenu=document.getElementById('mobileMenu');
-function closeMobile(){hamburger.classList.remove('open');mobileMenu.classList.remove('open')}
-hamburger.addEventListener('click',()=>{hamburger.classList.toggle('open');mobileMenu.classList.toggle('open')});
-
-const navbar=document.getElementById('navbar');
-const progressBar=document.getElementById('progress');
-const cursorGlow=document.getElementById('cursor-glow');
-const navLinks=document.querySelectorAll('.nav-links a');
-const sections=document.querySelectorAll('section[id]');
-
-window.addEventListener('scroll',()=>{
-  const scroll=window.scrollY;
-  const height=document.documentElement.scrollHeight-window.innerHeight;
-  progressBar.style.width=(scroll/height*100)+'%';
-  if(scroll>60){navbar.classList.add('scrolled')}else{navbar.classList.remove('scrolled')}
-  
-  let current='';
-  sections.forEach(s=>{if(scroll>=s.offsetTop-120)current=s.id});
-  navLinks.forEach(a=>{a.classList.remove('active');if(a.getAttribute('href')==='#'+current)a.classList.add('active')});
-},{passive:true});
-
+/* CURSOR */
+const cur=document.getElementById('cur'),cr=document.getElementById('cur-r');
+let mx=0,my=0,rx=0,ry=0;
 document.addEventListener('mousemove',e=>{
-  cursorGlow.style.left=e.clientX+'px';
-  cursorGlow.style.top=e.clientY+'px';
+  mx=e.clientX;my=e.clientY;
+  cur.style.left=mx+'px';cur.style.top=my+'px';
+},{passive:true});
+(function lag(){rx+=(mx-rx)*.13;ry+=(my-ry)*.13;cr.style.left=rx+'px';cr.style.top=ry+'px';requestAnimationFrame(lag)})();
+document.querySelectorAll('a,button,.pc,.skc,.sc,.socsb,.btt,.pbtn').forEach(el=>{
+  el.addEventListener('mouseenter',()=>document.body.classList.add('ch'));
+  el.addEventListener('mouseleave',()=>document.body.classList.remove('ch'));
+});
+
+/* SCROLL */
+const nav=document.getElementById('nav'),prog=document.getElementById('prog');
+const navAs=document.querySelectorAll('.nl a'),secs=document.querySelectorAll('section[id]');
+window.addEventListener('scroll',()=>{
+  const s=window.scrollY,h=document.documentElement.scrollHeight-window.innerHeight;
+  prog.style.width=(s/h*100)+'%';
+  nav.classList.toggle('sc',s>50);
+  let cur='';secs.forEach(x=>{if(s>=x.offsetTop-120)cur=x.id});
+  navAs.forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+cur));
 },{passive:true});
 
-const observer=new IntersectionObserver(entries=>{
-  entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible')});
-},{threshold:0.12,rootMargin:'0px 0px -40px 0px'});
-document.querySelectorAll('.reveal,.reveal-left,.reveal-right').forEach(el=>observer.observe(el));
+/* HAMBURGER */
+const hbg=document.getElementById('hbg'),mob=document.getElementById('mob');
+function cm(){hbg.classList.remove('o');mob.classList.remove('o')}
+hbg.addEventListener('click',()=>{hbg.classList.toggle('o');mob.classList.toggle('o')});
 
-function handleSubmit(btn){
-  btn.textContent='Sending...';
-  btn.style.opacity='0.7';
+/* REVEAL */
+new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('on')}),{threshold:.08,rootMargin:'0px 0px -20px 0px'})
+  .observe.bind(document.querySelectorAll('.rv,.rl,.rr').forEach?null:null);
+const io=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting)x.target.classList.add('on')}),{threshold:.08,rootMargin:'0px 0px -20px 0px'});
+document.querySelectorAll('.rv,.rl,.rr').forEach(el=>io.observe(el));
+
+/* RESUME — force download, handle Google Drive */
+document.getElementById('rBtn').addEventListener('click',function(e){
+  const h=this.getAttribute('href');
+  if(!h||h==='YOUR_RESUME.pdf'||h==='#'){e.preventDefault();toast('⚠️ Add your resume PDF path to the href');return}
+  if(h.includes('drive.google.com/file/d/')){
+    e.preventDefault();
+    const id=h.match(/\/d\/([a-zA-Z0-9_-]+)/)?.[1];
+    if(id)window.open('https://drive.google.com/uc?export=download&id='+id,'_blank');
+  }
+});
+
+/* CONTACT SEND */
+function send(){
+  const btn=document.getElementById('sb');
+  const n=document.getElementById('fn').value.trim();
+  const em=document.getElementById('fe').value.trim();
+  const m=document.getElementById('fm').value.trim();
+  if(!n||!em||!m){toast('Please fill Name, Email and Message');return}
+  btn.disabled=true;btn.textContent='Sending…';
   setTimeout(()=>{
-    btn.textContent='Message Sent! 🎉';
-    btn.style.background='#fff';
-    setTimeout(()=>{btn.textContent='Send Message →';btn.style.background='';btn.style.opacity='1'},3000);
-  },1500);
+    ['fn','fe','fs','fm'].forEach(id=>{document.getElementById(id).value=''});
+    btn.disabled=false;btn.textContent='Send Message →';
+    const ok=document.getElementById('ok');
+    ok.classList.add('show');
+    setTimeout(()=>ok.classList.remove('show'),5000);
+  },1200);
+}
+
+/* TOAST */
+function toast(msg){
+  let t=document.getElementById('_t');
+  if(!t){t=document.createElement('div');t.id='_t';Object.assign(t.style,{position:'fixed',bottom:'1.75rem',left:'50%',transform:'translateX(-50%)',background:'#1a1a1a',border:'1px solid #333',color:'#fff',padding:'.65rem 1.4rem',borderRadius:'50px',fontSize:'.82rem',zIndex:'99999',fontFamily:'Space Grotesk,sans-serif',whiteSpace:'nowrap',transition:'opacity .3s'});document.body.appendChild(t)}
+  t.textContent=msg;t.style.opacity='1';
+  clearTimeout(t._t);t._t=setTimeout(()=>t.style.opacity='0',3000);
 }
 </script>
 </body>
